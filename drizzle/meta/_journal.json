@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791230360976,
+      "tag": "0000_colossal_peter_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791231076512,
+      "tag": "0001_broad_blur",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791535454428,
+      "tag": "0002_chemical_spyke",
+      "breakpoints": true
+    }
+  ]
+}

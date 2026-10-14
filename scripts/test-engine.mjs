@@ -1,0 +1,15 @@
+import ts from 'typescript';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const js=ts.transpileModule(await fs.readFile('lib/engine.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {validateFiles,context,brain,checks,demoProject}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const p=demoProject();
+assert.equal(brain(p).framework,'Next.js');
+assert.equal(brain(p).components.length,1);
+for(const path of ['../secret.ts','.env.local','a/../b.ts','keys/private.pem','.git/config'])assert.throws(()=>validateFiles([{path,content:'x'}]));
+assert.throws(()=>validateFiles([{path:'a.ts',content:'a'},{path:'a.ts',content:'b'}]));
+assert.throws(()=>validateFiles([{path:'app.ts',content:'-----BEGIN PRIVATE KEY-----'}]));
+const c=context(p,'update service cards');assert.equal(c.revision,p.revision);assert.equal(c.knowledge.decisions.length,2);assert.ok(c.source.length<=8);assert.ok(c.source.reduce((n,f)=>n+f.content.length,0)<=18000);
+const result=checks(p,[{path:'app/page.tsx',content:'<img src="x" /> <div style={{color:"#ff0000"}} dangerouslySetInnerHTML={{__html:x}} />'}]);
+assert.equal(result.filter(c=>c.status==='warning').length,3);assert.equal(result.filter(c=>c.status==='unavailable').length,2);
+console.log('Engine checks passed: source safety, extraction, bounded retrieval, warning detection, unavailable runtime checks.');

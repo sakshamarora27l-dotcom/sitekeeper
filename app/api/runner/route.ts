@@ -1,0 +1,2 @@
+import {authenticateRunner,runnerAction} from '@/lib/builds';
+export async function POST(req:Request){try{await authenticateRunner(req)}catch{return Response.json({error:'Unauthorized'},{status:401})}try{const text=await req.text();if(text.length>30000)throw new Error('Request too large.');return Response.json(await runnerAction(JSON.parse(text)),{headers:{'Cache-Control':'private, no-store'}})}catch(e){return Response.json({error:(e as Error).message},{status:400})}}
